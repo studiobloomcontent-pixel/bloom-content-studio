@@ -19,14 +19,11 @@ st.markdown("""
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
 
 :root {
-    /* Soft Editorial · Balanced palette */
     --bloom-lilac: #B9A6D1;
     --bloom-lilac-deep: #806A9A;
     --bloom-lilac-soft: #F1ECF6;
     --bloom-lilac-wash: #F7F5F9;
-    --bloom-sage: #A9BAAE;
-    --bloom-sage-soft: #EEF2EE;
-    --bloom-cream: #F7F5F9;
+    --bloom-cream: #FAF9F6;
     --bloom-white: #FFFFFF;
     --bloom-plum: #39333F;
     --bloom-muted: #918A98;
@@ -38,39 +35,22 @@ html, body, [class*="css"] {
     font-family: 'DM Sans', sans-serif;
     color: var(--bloom-plum);
 }
-.stApp {
-    background: var(--bloom-cream);
-    color: var(--bloom-plum);
-}
-.block-container {
-    max-width: 1480px;
-    padding-top: 2.1rem;
-    padding-bottom: 3.2rem;
-}
-
-/* Typography */
-h1, h2, h3, h4 {
-    color: var(--bloom-plum) !important;
-    letter-spacing: -.025em;
-}
-h1 {
-    font-family: 'Playfair Display', Georgia, serif !important;
-    font-size: 2.35rem !important;
-    font-weight: 700 !important;
-    line-height: 1.18 !important;
-}
+.stApp { background: var(--bloom-cream); color: var(--bloom-plum); }
+.block-container { max-width: 1480px; padding-top: 2.1rem; padding-bottom: 3.2rem; }
+h1, h2, h3, h4 { color: var(--bloom-plum) !important; letter-spacing: -.025em; }
+h1 { font-family: 'Playfair Display', Georgia, serif !important; font-size: 2.35rem !important; font-weight: 700 !important; line-height: 1.18 !important; }
 h2 { font-size: 1.45rem !important; font-weight: 700 !important; }
 h3, h4 { font-weight: 700 !important; }
 p, label, .stMarkdown, .stCaption { color: var(--bloom-plum); }
 .stCaption, [data-testid="stCaptionContainer"] { color: var(--bloom-muted) !important; }
 hr, [data-testid="stDivider"] { border-color: var(--bloom-line) !important; }
 
-/* Sidebar */
+/* Sidebar: clean white editorial layout */
 [data-testid="stSidebar"] {
-    background: var(--bloom-lilac-soft);
-    border-right: 1px solid #E5DDEB;
+    background: #FFFFFF;
+    border-right: 1px solid var(--bloom-line);
 }
-[data-testid="stSidebar"] > div:first-child { padding-top: 1.55rem; }
+[data-testid="stSidebar"] > div:first-child { padding-top: 1.45rem; }
 [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { color: var(--bloom-plum); }
 .brand-mark {
     color: var(--bloom-plum);
@@ -87,64 +67,67 @@ hr, [data-testid="stDivider"] { border-color: var(--bloom-line) !important; }
     font-weight: 700;
     letter-spacing: .2em;
     text-transform: uppercase;
-    margin: .25rem 0 1.65rem;
+    margin: .25rem 0 1.25rem;
 }
 .section-label {
-    color: #887D93;
-    font-size: .66rem;
+    color: #93899B;
+    font-size: .64rem;
     font-weight: 700;
     letter-spacing: .15em;
     text-transform: uppercase;
-    margin: 1.15rem 0 .45rem;
+    margin: 1.15rem 0 .42rem;
+    padding-left: .35rem;
 }
-/* Flat, text-based sidebar navigation */
+.sidebar-workspace-label {
+    color: var(--bloom-muted);
+    font-size: .72rem;
+    font-weight: 600;
+    margin: .15rem 0 .35rem;
+}
+/* Flat menu rows; no pill or capsule shapes */
+[data-testid="stSidebar"] .stButton { margin: 0; }
 [data-testid="stSidebar"] .stButton > button {
     width: 100%;
-    min-height: 2.45rem;
+    min-height: 2.42rem;
     text-align: left;
     justify-content: flex-start;
-    padding: .55rem .8rem;
-    margin: .08rem 0;
+    padding: .48rem .72rem;
+    margin: .04rem 0;
     border: 1px solid transparent;
-    border-radius: 7px;
+    border-radius: 6px;
     background: transparent;
-    color: var(--bloom-plum);
+    color: #625A69;
     box-shadow: none;
     transform: none;
+    font-size: .86rem;
     font-weight: 500;
 }
 [data-testid="stSidebar"] .stButton > button:hover {
-    background: rgba(255,255,255,.55);
+    background: #F8F6FA;
     border-color: transparent;
-    color: var(--bloom-plum);
+    color: var(--bloom-lilac-deep);
     transform: none;
 }
 [data-testid="stSidebar"] .stButton > button[kind="primary"] {
-    background: #FFFFFF;
+    background: #F1ECF6;
     color: #72568D;
-    border-color: #E6DDEC;
+    border-color: transparent;
     border-left: 3px solid var(--bloom-lilac-deep);
-    padding-left: calc(.8rem - 2px);
+    padding-left: calc(.72rem - 2px);
     font-weight: 700;
 }
 [data-testid="stSidebar"] [data-testid="stSelectbox"] label { color: var(--bloom-muted); }
-.small-note { color: var(--bloom-muted); font-size: .84rem; line-height: 1.55; }
+[data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+    background: #FAF9FC !important;
+    border: 1px solid #E9E3EE !important;
+    border-radius: 8px !important;
+}
+.small-note { color: var(--bloom-muted); font-size: .8rem; line-height: 1.55; }
+.sidebar-footer { padding-top: .25rem; }
 
 /* Page heading */
-.page-eyebrow {
-    color: var(--bloom-lilac-deep);
-    font-size: .68rem;
-    font-weight: 700;
-    letter-spacing: .17em;
-    text-transform: uppercase;
-    margin-bottom: .35rem;
-}
-.page-caption {
-    color: var(--bloom-muted);
-    font-size: .92rem;
-    margin-top: -.55rem;
-    margin-bottom: 1.65rem;
-}
+.page-eyebrow { color: var(--bloom-lilac-deep); font-size: .68rem; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; margin-bottom: .35rem; }
+.page-caption { color: var(--bloom-muted); font-size: .92rem; margin-top: -.55rem; margin-bottom: 1.65rem; }
 
 /* Metric cards */
 [data-testid="stMetric"] {
@@ -155,16 +138,8 @@ hr, [data-testid="stDivider"] { border-color: var(--bloom-line) !important; }
     box-shadow: var(--bloom-shadow);
     min-height: 112px;
 }
-[data-testid="stMetricLabel"] {
-    color: var(--bloom-muted) !important;
-    font-size: .78rem !important;
-    font-weight: 600 !important;
-}
-[data-testid="stMetricValue"] {
-    color: var(--bloom-plum) !important;
-    font-size: 1.65rem !important;
-    font-weight: 700 !important;
-}
+[data-testid="stMetricLabel"] { color: var(--bloom-muted) !important; font-size: .78rem !important; font-weight: 600 !important; }
+[data-testid="stMetricValue"] { color: var(--bloom-plum) !important; font-size: 1.65rem !important; font-weight: 700 !important; }
 [data-testid="stMetricDelta"] { font-size: .76rem !important; }
 
 /* Forms, inputs and selectors */
@@ -191,13 +166,9 @@ div[data-baseweb="select"] > div {
     border-color: var(--bloom-lilac-deep) !important;
     box-shadow: 0 0 0 1px var(--bloom-lilac-deep) !important;
 }
-[data-testid="stWidgetLabel"] p, [data-testid="stWidgetLabel"] label {
-    color: var(--bloom-plum) !important;
-    font-weight: 600 !important;
-    font-size: .86rem !important;
-}
+[data-testid="stWidgetLabel"] p, [data-testid="stWidgetLabel"] label { color: var(--bloom-plum) !important; font-weight: 600 !important; font-size: .86rem !important; }
 
-/* Buttons */
+/* Main buttons */
 .stButton > button, .stFormSubmitButton > button {
     background: var(--bloom-lilac-deep);
     border: 1px solid var(--bloom-lilac-deep);
@@ -214,45 +185,16 @@ div[data-baseweb="select"] > div {
     color: var(--bloom-white);
     transform: translateY(-1px);
 }
-.stButton > button:focus, .stFormSubmitButton > button:focus {
-    box-shadow: 0 0 0 2px var(--bloom-lilac-soft), 0 0 0 4px var(--bloom-lilac-deep);
-}
-.stDownloadButton > button {
-    background: var(--bloom-lilac-wash);
-    border: 1px solid #DCD2E7;
-    border-radius: 10px;
-    color: var(--bloom-plum);
-    font-weight: 600;
-}
-.stDownloadButton > button:hover {
-    background: var(--bloom-lilac-soft);
-    border-color: var(--bloom-lilac);
-    color: var(--bloom-plum);
-}
+.stButton > button:focus, .stFormSubmitButton > button:focus { box-shadow: 0 0 0 2px var(--bloom-lilac-soft), 0 0 0 4px var(--bloom-lilac-deep); }
+.stDownloadButton > button { background: var(--bloom-lilac-wash); border: 1px solid #DCD2E7; border-radius: 10px; color: var(--bloom-plum); font-weight: 600; }
+.stDownloadButton > button:hover { background: var(--bloom-lilac-soft); border-color: var(--bloom-lilac); color: var(--bloom-plum); }
 
 /* Data, charts and feedback */
-[data-testid="stDataFrame"], [data-testid="stTable"] {
-    border: 1px solid var(--bloom-line);
-    border-radius: 12px;
-    overflow: hidden;
-    background: var(--bloom-white);
-}
-[data-testid="stAlert"] {
-    border-radius: 12px;
-    border: 1px solid var(--bloom-line);
-}
+[data-testid="stDataFrame"], [data-testid="stTable"] { border: 1px solid var(--bloom-line); border-radius: 12px; overflow: hidden; background: var(--bloom-white); }
+[data-testid="stAlert"] { border-radius: 12px; border: 1px solid var(--bloom-line); }
 [data-testid="stAlert"] p { color: var(--bloom-plum); }
-[data-testid="stChart"] {
-    background: var(--bloom-white);
-    border: 1px solid var(--bloom-line);
-    border-radius: 14px;
-    padding: .55rem;
-}
-[data-testid="stExpander"] {
-    border: 1px solid var(--bloom-line);
-    border-radius: 12px;
-    background: var(--bloom-white);
-}
+[data-testid="stChart"] { background: var(--bloom-white); border: 1px solid var(--bloom-line); border-radius: 14px; padding: .55rem; }
+[data-testid="stExpander"] { border: 1px solid var(--bloom-line); border-radius: 12px; background: var(--bloom-white); }
 
 /* Login */
 .login-wrap {
@@ -264,14 +206,20 @@ div[data-baseweb="select"] > div {
     padding: 2.2rem 2.4rem 1.7rem;
     box-shadow: 0 12px 35px rgba(65,53,78,.07);
 }
-.login-wrap h2 {
-    font-family: 'Playfair Display', Georgia, serif !important;
-    font-size: 1.8rem !important;
-    margin-top: 1.35rem;
-}
+.login-wrap h2 { font-family: 'Playfair Display', Georgia, serif !important; font-size: 1.8rem !important; margin-top: 1.35rem; }
 .login-wrap p { color: var(--bloom-muted) !important; line-height: 1.6; }
+.placeholder-card {
+    background: #FFFFFF;
+    border: 1px solid var(--bloom-line);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: var(--bloom-shadow);
+    margin-top: .8rem;
+}
+.placeholder-icon { font-size: 1.7rem; margin-bottom: .5rem; }
+.placeholder-title { font-weight: 700; font-size: 1.05rem; color: var(--bloom-plum); margin-bottom: .35rem; }
+.placeholder-copy { color: var(--bloom-muted); font-size: .9rem; line-height: 1.6; }
 
-/* Keep the visual system calm on smaller screens */
 @media (max-width: 768px) {
     .block-container { padding-top: 1.25rem; }
     h1 { font-size: 1.9rem !important; }
@@ -320,10 +268,7 @@ if not st.session_state.user:
 
     if submitted:
         try:
-            result = supabase.auth.sign_in_with_password({
-                "email": email,
-                "password": password
-            })
+            result = supabase.auth.sign_in_with_password({"email": email, "password": password})
             st.session_state.user = result.user
             st.rerun()
         except Exception:
@@ -332,7 +277,7 @@ if not st.session_state.user:
 
 
 # =========================================================
-# WORKSPACE & SIDEBAR
+# WORKSPACE
 # =========================================================
 try:
     workspace_result = (
@@ -341,21 +286,50 @@ try:
         .execute()
     )
     workspaces = workspace_result.data or []
-
     if not workspaces:
         st.error("Belum ada workspace.")
         st.stop()
-
     workspace_options = {item["name"]: item["id"] for item in workspaces}
 except Exception as e:
     st.error(f"Gagal memuat workspace: {e}")
     st.stop()
 
+
+# =========================================================
+# SIDEBAR NAVIGATION
+# =========================================================
+NAV_GROUPS = [
+    ("OVERVIEW", [("Dashboard", "◫", "Dashboard")]),
+    ("CONTENT WORKSPACE", [
+        ("Content Ideas", "✧", "Content Ideas"),
+        ("Content Planner", "▤", "Content Planner"),
+        ("Content Calendar", "▦", "Content Calendar"),
+        ("Tambah Konten", "+", "Tambah Konten"),
+    ]),
+    ("ANALYTICS", [
+        ("Performance Analytics", "↗", "Performance Analytics"),
+        ("AI Content Analyst", "✳", "Analisis AI"),
+        ("Top Performing Content", "★", "Top Performing Content"),
+    ]),
+    ("MANAGEMENT", [
+        ("Database Konten", "▣", "Database Konten"),
+        ("Content Goals", "◎", "Content Goals"),
+        ("Pengaturan", "⚙", "Pengaturan"),
+    ]),
+]
+
+if "active_page" not in st.session_state:
+    st.session_state.active_page = "Dashboard"
+
+
+def navigate_to(page_name):
+    st.session_state.active_page = page_name
+
 with st.sidebar:
     st.markdown('<div class="brand-mark">bloom.</div>', unsafe_allow_html=True)
     st.markdown('<div class="brand-sub">CONTENT STUDIO</div>', unsafe_allow_html=True)
-    st.markdown('<div class="section-label">WORKSPACE</div>', unsafe_allow_html=True)
 
+    st.markdown('<div class="sidebar-workspace-label">WORKSPACE</div>', unsafe_allow_html=True)
     selected_workspace_name = st.selectbox(
         "Pilih workspace",
         list(workspace_options.keys()),
@@ -363,37 +337,27 @@ with st.sidebar:
     )
     active_workspace_id = workspace_options[selected_workspace_name]
 
-    # Satu state navigasi memastikan hanya satu halaman yang aktif.
-    nav_options = [
-        "Dashboard",
-        "Tambah Konten",
-        "Analisis AI",
-        "Database Konten"
-    ]
-
-    if "active_page" not in st.session_state:
-        st.session_state.active_page = "Dashboard"
-
-    def navigate_to(page_name):
-        st.session_state.active_page = page_name
-
-    st.markdown('<div class="section-label">MENU</div>', unsafe_allow_html=True)
-    for page_name in nav_options:
-        is_active = st.session_state.active_page == page_name
-        st.button(
-            page_name,
-            key=f"nav_{page_name}",
-            type="primary" if is_active else "secondary",
-            use_container_width=True,
-            on_click=navigate_to,
-            args=(page_name,)
-        )
+    for group_title, items in NAV_GROUPS:
+        st.markdown(f'<div class="section-label">{group_title}</div>', unsafe_allow_html=True)
+        for visible_label, icon, page_key in items:
+            is_active = st.session_state.active_page == page_key
+            st.button(
+                f"{icon}   {visible_label}",
+                key=f"nav_{page_key}",
+                type="primary" if is_active else "secondary",
+                use_container_width=True,
+                on_click=navigate_to,
+                args=(page_key,)
+            )
 
     page = st.session_state.active_page
-
+    st.markdown("<br>", unsafe_allow_html=True)
     st.markdown("---")
-    st.markdown(f"<div class='small-note'>Workspace aktif<br><b>{selected_workspace_name}</b></div>", unsafe_allow_html=True)
-    if st.button("Logout", use_container_width=True):
+    st.markdown(
+        f"<div class='small-note sidebar-footer'>Workspace aktif<br><b>{selected_workspace_name}</b></div>",
+        unsafe_allow_html=True
+    )
+    if st.button("↪  Logout", key="logout_button", use_container_width=True):
         try:
             supabase.auth.sign_out()
         finally:
@@ -414,15 +378,15 @@ def load_data():
     )
     return pd.DataFrame(result.data or [])
 
+
 def add_content(values):
     values["content_id"] = str(uuid4())
     values["workspace_id"] = active_workspace_id
     supabase.table("content").insert(values).execute()
 
+
 def delete_content(content_id):
-    supabase.table("content").delete().eq(
-        "id", content_id
-    ).eq(
+    supabase.table("content").delete().eq("id", content_id).eq(
         "workspace_id", active_workspace_id
     ).execute()
 
@@ -442,7 +406,6 @@ def sync_workspace_to_sheets(workspace_id):
         .eq("workspace_id", workspace_id)
         .execute()
     )
-
     rows = response.data or []
     success = 0
     errors = []
@@ -499,6 +462,7 @@ def sync_workspace_to_sheets(workspace_id):
 def safe_divide(a, b):
     return (a / b * 100) if b and b > 0 else 0.0
 
+
 def add_metrics(data):
     data = data.copy()
     numeric_cols = [
@@ -520,22 +484,13 @@ def add_metrics(data):
             data[col] = 0
 
     data["interactions"] = data[["likes", "comments", "shares", "saves"]].sum(axis=1)
-    data["er_by_reach"] = data.apply(
-        lambda r: safe_divide(r["interactions"], r["reach"]), axis=1
-    )
-    data["save_rate"] = data.apply(
-        lambda r: safe_divide(r["saves"], r["reach"]), axis=1
-    )
-    data["share_rate"] = data.apply(
-        lambda r: safe_divide(r["shares"], r["reach"]), axis=1
-    )
-    data["inquiry_rate"] = data.apply(
-        lambda r: safe_divide(r["inquiries"], r["reach"]), axis=1
-    )
-    data["watch_ratio"] = data.apply(
-        lambda r: safe_divide(r["avg_watch_seconds"], r["video_duration_seconds"]), axis=1
-    )
+    data["er_by_reach"] = data.apply(lambda r: safe_divide(r["interactions"], r["reach"]), axis=1)
+    data["save_rate"] = data.apply(lambda r: safe_divide(r["saves"], r["reach"]), axis=1)
+    data["share_rate"] = data.apply(lambda r: safe_divide(r["shares"], r["reach"]), axis=1)
+    data["inquiry_rate"] = data.apply(lambda r: safe_divide(r["inquiries"], r["reach"]), axis=1)
+    data["watch_ratio"] = data.apply(lambda r: safe_divide(r["avg_watch_seconds"], r["video_duration_seconds"]), axis=1)
     return data
+
 
 def sales_classification(row):
     objective = str(row.get("objective", "")).lower()
@@ -550,6 +505,7 @@ def sales_classification(row):
     if objective == "conversion":
         return "Konten berorientasi sales; hasil belum terbukti"
     return "Bukan konten sales langsung / belum ada bukti"
+
 
 def retention_recommendation(row, full_data):
     if int(row.get("reach", 0) or 0) == 0 and int(row.get("views", 0) or 0) == 0:
@@ -611,8 +567,12 @@ except Exception as e:
 # =========================================================
 # PAGE HEADER
 # =========================================================
+PAGE_TITLES = {
+    "Analisis AI": "AI Content Analyst",
+}
+page_title = PAGE_TITLES.get(page, page)
 st.markdown('<div class="page-eyebrow">BLOOM CONTENT STUDIO</div>', unsafe_allow_html=True)
-st.title(page)
+st.title(page_title)
 st.markdown(
     f'<div class="page-caption">Workspace: <b>{selected_workspace_name}</b> · Kelola konten dan pahami performanya.</div>',
     unsafe_allow_html=True
@@ -654,14 +614,12 @@ if page == "Dashboard":
 
         st.divider()
         left, right = st.columns([1.25, 1])
-
         with left:
             st.markdown("**Reach dan views per konten**")
             chart_df = data[["title", "reach", "views"]].copy()
             chart_df["title"] = chart_df["title"].fillna("Tanpa judul")
             chart_df = chart_df.set_index("title")
             st.bar_chart(chart_df)
-
         with right:
             st.markdown("**Performa berdasarkan pilar**")
             pillar_df = data.copy()
@@ -691,10 +649,7 @@ elif page == "Tambah Konten":
         publish_date = st.date_input("Tanggal posting", value=date.today())
         platform = st.selectbox("Platform", ["Instagram", "TikTok", "Instagram & TikTok"])
         pillar = st.selectbox("Pilar konten", ["DIY", "POV", "BTS", "Product", "Education", "Other"])
-        objective = st.selectbox(
-            "Tujuan",
-            ["Awareness", "Engagement", "Education", "Consideration", "Conversion", "Community Building", "Brand Personality"]
-        )
+        objective = st.selectbox("Tujuan", ["Awareness", "Engagement", "Education", "Consideration", "Conversion", "Community Building", "Brand Personality"])
         content_format = st.selectbox("Format", ["Reels", "TikTok Video", "Carousel", "Story", "Photo", "Other"])
         description = st.text_area("Deskripsi / angle konten")
         production_cost = st.number_input("Biaya produksi (Rp)", min_value=0.0, step=1000.0)
@@ -722,10 +677,7 @@ elif page == "Tambah Konten":
         inquiries = b1.number_input("Inquiry", min_value=0)
         attributed_orders = b2.number_input("Pesanan teratribusi", min_value=0)
         attributed_revenue = st.number_input("Omzet teratribusi (Rp)", min_value=0.0, step=1000.0)
-        sales_evidence = st.text_area(
-            "Bukti penjualan / sumber atribusi",
-            placeholder="Contoh: pelanggan menyebut melihat produk dari konten ini."
-        )
+        sales_evidence = st.text_area("Bukti penjualan / sumber atribusi", placeholder="Contoh: pelanggan menyebut melihat produk dari konten ini.")
         submitted = st.form_submit_button("Simpan konten", type="primary", use_container_width=True)
 
     if submitted:
@@ -765,7 +717,7 @@ elif page == "Tambah Konten":
 
 
 # =========================================================
-# CONTENT ANALYSIS
+# CONTENT ANALYSIS (RULE-BASED, NOT GENERATIVE AI)
 # =========================================================
 elif page == "Analisis AI":
     st.subheader("Analisis performa konten")
@@ -863,3 +815,30 @@ elif page == "Database Konten":
                 st.rerun()
             except Exception as e:
                 st.error(f"Gagal menghapus konten: {e}")
+
+
+# =========================================================
+# PLACEHOLDER PAGES (NOT IMPLEMENTED YET)
+# =================================================n
+elif page in [
+    "Content Ideas", "Content Planner", "Content Calendar",
+    "Performance Analytics", "Top Performing Content",
+    "Content Goals", "Pengaturan"
+]:
+    placeholder_details = {
+        "Content Ideas": ("✧", "Tempat mengumpulkan dan mengembangkan ide konten.", "Halaman ini nantinya dapat digunakan untuk menyimpan ide, angle, hook, dan konsep konten sebelum masuk ke tahap perencanaan."),
+        "Content Planner": ("▤", "Ruang untuk menyusun rencana produksi konten.", "Halaman ini disiapkan untuk mengatur brief, kebutuhan produksi, penanggung jawab, dan status pengerjaan konten."),
+        "Content Calendar": ("▦", "Kalender untuk melihat jadwal publikasi konten.", "Halaman kalender belum terhubung ke data penjadwalan. Untuk saat ini, kamu tetap bisa mencatat konten yang sudah dipublikasikan melalui menu Tambah Konten."),
+        "Performance Analytics": ("↗", "Ringkasan analitik yang lebih mendalam.", "Halaman ini direncanakan untuk membandingkan performa berdasarkan periode, platform, pilar konten, dan tujuan."),
+        "Top Performing Content": ("★", "Temukan konten dengan performa terbaik.", "Halaman ini nantinya akan menampilkan konten unggulan berdasarkan metrik yang dipilih, seperti reach, engagement, saves, atau inquiry."),
+        "Content Goals": ("◎", "Catat target dan perkembangan konten.", "Halaman ini disiapkan untuk membantu menetapkan target publikasi dan target performa secara berkala."),
+        "Pengaturan": ("⚙", "Pengaturan workspace dan preferensi aplikasi.", "Pengaturan tambahan belum tersedia. Pemilihan workspace saat ini tetap dapat dilakukan dari bagian atas sidebar.")
+    }
+    icon, subtitle, description = placeholder_details[page]
+    st.markdown(
+        f'<div class="placeholder-card"><div class="placeholder-icon">{icon}</div>'
+        f'<div class="placeholder-title">{subtitle}</div>'
+        f'<div class="placeholder-copy">{description}</div></div>',
+        unsafe_allow_html=True
+    )
+    st.caption("Halaman ini belum aktif dan tidak mengubah atau menyimpan data apa pun.")
